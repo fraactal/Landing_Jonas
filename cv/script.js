@@ -1,8 +1,5 @@
 const root = document.documentElement;
 const body = document.body;
-const CONTACT_ENDPOINT = String(window.PORTFOLIO_CONFIG?.contactEndpoint || "").trim();
-const MAX_MESSAGE_LENGTH = 2000;
-const CONTACT_FIELD_NAMES = ["name", "email", "service", "message", "consent"];
 const menuToggle = document.getElementById("menu-toggle");
 const sidebar = document.getElementById("sidebar");
 const sidebarOverlay = document.getElementById("sidebar-overlay");
@@ -12,9 +9,6 @@ const slides = Array.from(document.querySelectorAll(".slide[data-slide]"));
 const prevButton = document.getElementById("prev-slide");
 const nextButton = document.getElementById("next-slide");
 const indicatorsWrap = document.getElementById("carousel-indicators");
-const contactForm = document.getElementById("contact-form");
-const contactStatus = document.getElementById("contact-status");
-const contactSubmit = document.getElementById("contact-submit");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const desktopMedia = window.matchMedia("(min-width: 961px)");
 
@@ -23,7 +17,6 @@ let isDesktopSlider = desktopMedia.matches;
 let indicatorButtons = [];
 let observer;
 let ignoreHashChange = false;
-let hasTriedContactSubmit = false;
 
 function getSlideIndexById(targetId) {
   if (!targetId) {
@@ -267,241 +260,6 @@ function handleKeyboard(event) {
   }
 }
 
-function setContactStatus(message, type = "") {
-  if (!contactStatus) {
-    return;
-  }
-
-  contactStatus.textContent = message;
-  contactStatus.classList.remove("is-success", "is-error");
-
-  if (type) {
-    contactStatus.classList.add(type);
-  }
-}
-
-function getContactFieldControl(fieldName) {
-  if (!contactForm) {
-    return null;
-  }
-
-  return contactForm.elements.namedItem(fieldName);
-}
-
-function getContactFieldWrapper(fieldName) {
-  const control = getContactFieldControl(fieldName);
-
-  if (!control) {
-    return null;
-  }
-
-  return fieldName === "consent" ? control.closest(".form-consent") : control.closest(".form-field");
-}
-
-function getContactFieldErrorId(fieldName) {
-  const control = getContactFieldControl(fieldName);
-  const fallbackId = `contact-${fieldName}`;
-  return `${control?.id || fallbackId}-error`;
-}
-
-function setFieldError(fieldName, message) {
-  const control = getContactFieldControl(fieldName);
-  const wrapper = getContactFieldWrapper(fieldName);
-
-  if (!control || !wrapper) {
-    return;
-  }
-
-  wrapper.classList.add("is-invalid");
-  control.setAttribute("aria-invalid", "true");
-
-  const errorId = getContactFieldErrorId(fieldName);
-  let errorNode = wrapper.querySelector(`#${errorId}`);
-
-  if (!errorNode) {
-    errorNode = document.createElement("p");
-    errorNode.className = "field-error";
-    errorNode.id = errorId;
-    wrapper.appendChild(errorNode);
-  }
-
-  errorNode.textContent = message;
-  control.setAttribute("aria-describedby", errorId);
-}
-
-function clearFieldError(fieldName) {
-  const control = getContactFieldControl(fieldName);
-  const wrapper = getContactFieldWrapper(fieldName);
-
-  if (!control || !wrapper) {
-    return;
-  }
-
-  wrapper.classList.remove("is-invalid");
-  control.removeAttribute("aria-invalid");
-  control.removeAttribute("aria-describedby");
-  wrapper.querySelector(`#${getContactFieldErrorId(fieldName)}`)?.remove();
-}
-
-function clearAllFieldErrors() {
-  CONTACT_FIELD_NAMES.forEach(clearFieldError);
-}
-
-function readContactPayload() {
-  if (!contactForm) {
-    return null;
-  }
-
-  const formData = new FormData(contactForm);
-  return {
-    name: String(formData.get("name") || "").trim(),
-    email: String(formData.get("email") || "").trim(),
-    phone: String(formData.get("phone") || "").trim(),
-    reason: String(formData.get("service") || "").trim(),
-    message: String(formData.get("message") || "").trim(),
-    company: String(formData.get("company") || "").trim(),
-    consent: formData.get("consent") === "on",
-    source: window.location.origin || "jonathanvaldes.com",
-  };
-}
-
-function getContactFieldError(fieldName, payload) {
-  switch (fieldName) {
-    case "name":
-      return payload.name ? "" : "Ingresa tu nombre.";
-    case "email":
-      if (!payload.email) {
-        return "Ingresa tu correo electronico.";
-      }
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) ? "" : "Ingresa un correo electronico valido.";
-    case "service":
-      return payload.reason ? "" : "Selecciona un motivo de contacto.";
-    case "message":
-      if (!payload.message) {
-        return "Escribe un mensaje para continuar.";
-      }
-      return payload.message.length > MAX_MESSAGE_LENGTH ? `El mensaje no puede superar los ${MAX_MESSAGE_LENGTH} caracteres.` : "";
-    case "consent":
-      return payload.consent ? "" : "Debes aceptar el uso de tus datos para enviar el mensaje.";
-    default:
-      return "";
-  }
-}
-
-function validateContactForm(payload) {
-  const errors = {};
-
-  CONTACT_FIELD_NAMES.forEach((fieldName) => {
-    const message = getContactFieldError(fieldName, payload);
-    if (message) {
-      errors[fieldName] = message;
-      setFieldError(fieldName, message);
-    } else {
-      clearFieldError(fieldName);
-    }
-  });
-
-  return errors;
-}
-
-function bindContactFieldValidation() {
-  CONTACT_FIELD_NAMES.forEach((fieldName) => {
-    const control = getContactFieldControl(fieldName);
-    if (!control) {
-      return;
-    }
-
-    const eventName = fieldName === "service" || fieldName === "consent" ? "change" : "input";
-    control.addEventListener(eventName, () => {
-      if (!hasTriedContactSubmit) {
-        return;
-      }
-
-      const payload = readContactPayload();
-      if (!payload) {
-        return;
-      }
-
-      const message = getContactFieldError(fieldName, payload);
-      if (message) {
-        setFieldError(fieldName, message);
-      } else {
-        clearFieldError(fieldName);
-        const hasErrors = Object.keys(validateContactForm(payload)).length > 0;
-        if (!hasErrors) {
-          setContactStatus("", "");
-        }
-      }
-    });
-  });
-}
-
-function hasValidContactEndpoint() {
-  return /^https?:\/\//i.test(CONTACT_ENDPOINT);
-}
-
-async function handleContactSubmit(event) {
-  event.preventDefault();
-
-  if (!contactForm) {
-    return;
-  }
-
-  hasTriedContactSubmit = true;
-  const payload = readContactPayload();
-  if (!payload) {
-    return;
-  }
-
-  const errors = validateContactForm(payload);
-  const firstInvalidField = CONTACT_FIELD_NAMES.find((fieldName) => errors[fieldName]);
-
-  if (firstInvalidField) {
-    setContactStatus("Revisa los campos marcados para continuar.", "is-error");
-    getContactFieldControl(firstInvalidField)?.focus();
-    return;
-  }
-
-  try {
-    contactSubmit?.setAttribute("disabled", "true");
-    setContactStatus("Enviando...");
-
-    if (!hasValidContactEndpoint()) {
-      setContactStatus("El formulario no esta configurado para recibir mensajes todavia.", "is-error");
-      return;
-    }
-
-    const response = await fetch(CONTACT_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: payload.name,
-        email: payload.email,
-        phone: payload.phone,
-        reason: payload.reason,
-        message: payload.message,
-      }),
-    });
-
-    const data = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      throw new Error(data.message || data.error || "Error al enviar.");
-    }
-
-    contactForm.reset();
-    clearAllFieldErrors();
-    hasTriedContactSubmit = false;
-    setContactStatus("Mensaje enviado correctamente.", "is-success");
-  } catch (error) {
-    setContactStatus(error.message || "Error al enviar.", "is-error");
-  } finally {
-    contactSubmit?.removeAttribute("disabled");
-  }
-}
-
 function init() {
   root.classList.add("js");
   buildIndicators();
@@ -530,8 +288,6 @@ function init() {
   });
   window.addEventListener("keydown", handleKeyboard);
   window.addEventListener("hashchange", handleHashChange);
-  contactForm?.addEventListener("submit", handleContactSubmit);
-  bindContactFieldValidation();
 
   document.addEventListener("click", (event) => {
     if (isDesktopSlider || !sidebar || !menuToggle) {

@@ -1423,3 +1423,10 @@ h4 {
     transition: none !important;
   }
 }
+
+/* Spec 082: contacto directo */
+.contact-direct { display: grid; gap: 1.25rem; justify-items: start; }
+.contact-direct .contact-actions { gap: 0.9rem; }
+.contact-direct .contact-actions { order: 0; }
+.contact-direct-note { order: 1; margin: 0; color: var(--text-secondary); font-size: 0.95rem; }
+.contact-direct-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
