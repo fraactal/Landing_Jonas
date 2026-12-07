@@ -1,13 +1,17 @@
-# Sitio profesional en `/cv/`
+# Portafolio en `/cv/`
 
-Este directorio preserva el sitio profesional anterior como una ruta estática separada de la landing comercial.
+Página profesional para postulaciones: se entra solo con el enlace `jonathanvaldes.com/cv` y no se indexa en buscadores (`noindex`). Versión actual: spec 085 (portafolio de una sola página con animación de scroll).
 
-## Origen
+## Contenido
 
-- Repositorio: `https://github.com/fraactal/Landing_Jonas`
-- Rama: `main`
-- Commit revisado: `cca552b825add2e6bc0a13e2572a83a1577e635c`
+- Sitio estático (HTML, CSS y JavaScript sin dependencias): Inicio, Métricas, Perfil, Experiencia, Proyectos, Stack, Formación y Contacto.
+- Fondo animado del inicio dibujado en `<canvas>` (sin video). Respeta `prefers-reduced-motion`.
+- Español por defecto con botón ES/EN. Enlace directo en inglés: `jonathanvaldes.com/cv/?lang=en`.
+- Contacto directo por WhatsApp y correo (`contacto@jonathanvaldes.com`), el mismo número y correo del landing. No hay formulario ni backend, y no se publica ningún PDF.
+- LinkedIn, GitHub y Credly en el inicio y en el contacto.
 
-## Límites de la migración
+## Publicación
 
-Se migraron exclusivamente el HTML, CSS, JavaScript y assets del sitio público. La infraestructura Terraform, Lambda, IAM, archivos `.env`, configuraciones locales y secretos quedaron fuera. `assets/config.js` contiene un endpoint vacío de forma intencional; el formulario legado queda visualmente disponible, pero no está conectado a ningún servicio.
+Se sube la carpeta `cv/` junto con el resto del sitio (ver `dist/`). La función de CloudFront `jv-append-index` permite entrar por `/cv` sin escribir `index.html`.
+
+Archivos que se publican: `index.html`, `script.js`, `styles.css`, `assets/hero-jonathan.webp`, `assets/favicon.svg` y `assets/og-cv.jpg` (vista previa al compartir el enlace).

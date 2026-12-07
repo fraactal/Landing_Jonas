@@ -3,657 +3,409 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jonathan Valdés | Software Engineer • DevOps • Middleware • Cloud</title>
-    <meta
-      name="description"
-      content="Portafolio profesional de Jonathan Valdés, Ingeniero de Software con experiencia en middleware, automatización, observabilidad, cloud, integración de sistemas y continuidad operacional."
-    />
-    <meta
-      name="keywords"
-      content="Jonathan Valdés, Software Engineer, Platform Engineer, Middleware, DevOps, Cloud, AWS, Azure, Python, Grafana, ETL, Observabilidad"
-    />
-    <meta property="og:title" content="Jonathan Valdés | Software Engineer • DevOps • Middleware • Cloud" />
-    <meta
-      property="og:description"
-      content="Portafolio profesional orientado a Software Engineer, Platform Engineer, Middleware, DevOps, Cloud y DevSecOps."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/hero-jonathan.jpg" />
-    <meta name="theme-color" content="#0d1015" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="styles.css" as="style" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="assets/config.js"></script>
-    <script defer src="script.js"></script>
+    <title>Jonathan Valdés | QA Automation · SDET · Cloud &amp; Observability</title>
+    <meta name="description" content="Portafolio de Jonathan Valdés: QA Automation Engineer / SDET con experiencia en Cloud Operations, observabilidad, middleware y DevSecOps. Remoto Chile / LATAM." />
+    <meta property="og:title" content="Jonathan Valdés | QA Automation · SDET · Cloud &amp; Observability" />
+    <meta property="og:description" content="Calidad, automatización y cloud para construir plataformas confiables. Remoto Chile / LATAM." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:image" content="https://jonathanvaldes.com/cv/assets/og-cv.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://jonathanvaldes.com/cv/" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b0e13" />
+    <link rel="icon" href="/cv/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/cv/assets/hero-jonathan.webp" as="image" type="image/webp" />
+    <link rel="stylesheet" href="/cv/styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+    <a class="skip-link" href="#main">
+      <span data-l="es">Ir al contenido</span><span data-l="en">Skip to content</span>
+    </a>
+    <div class="progress" aria-hidden="true"><span class="progress__bar" data-progress></span></div>
 
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
-        <div class="sidebar-inner">
-          <a class="brand" href="#inicio" data-slide-target="inicio" aria-label="Ir al inicio">
-            <strong class="brand-title">Jonathan Valdés</strong>
-            <span class="brand-subtitle">Software Engineer • DevOps • Middleware • Cloud</span>
-          </a>
+    <header class="nav" data-nav>
+      <a class="nav__brand" href="#inicio" aria-label="Jonathan Valdés, inicio">
+        <img src="/cv/assets/favicon.svg" alt="" width="36" height="36" />
+        <span>Jonathan Valdés</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Secciones">
+        <a href="#perfil"><span data-l="es">Perfil</span><span data-l="en">Profile</span></a>
+        <a href="#experiencia"><span data-l="es">Experiencia</span><span data-l="en">Experience</span></a>
+        <a href="#proyectos"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></a>
+        <a href="#stack"><span data-l="es">Stack</span><span data-l="en">Stack</span></a>
+        <a href="#formacion"><span data-l="es">Formación</span><span data-l="en">Education</span></a>
+        <a class="nav__cta" href="#contacto"><span data-l="es">Contactar</span><span data-l="en">Contact</span></a>
+      </nav>
+      <div class="nav__tools">
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-menu>
+          <span class="sr-only">Menú</span><span></span><span></span>
+        </button>
+      </div>
+    </header>
 
-          <nav class="sidebar-nav">
-            <ul class="nav-links">
-              <li><a href="#inicio" data-slide-target="inicio"><span>01</span>Inicio</a></li>
-              <li><a href="#perfil" data-slide-target="perfil"><span>02</span>Perfil</a></li>
-              <li><a href="#experiencia" data-slide-target="experiencia"><span>03</span>Experiencia</a></li>
-              <li><a href="#stack" data-slide-target="stack"><span>04</span>Tecnologías</a></li>
-              <li><a href="#proyectos" data-slide-target="proyectos"><span>05</span>Proyectos</a></li>
-              <li><a href="#formacion" data-slide-target="formacion"><span>06</span>Formación</a></li>
-              <li><a href="#contacto" data-slide-target="contacto"><span>07</span>Contacto</a></li>
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+        <div class="hero__veil" aria-hidden="true"></div>
+
+        <div class="hero__inner wrap">
+          <div class="hero__copy" data-hero-copy>
+            <p class="mono eyebrow reveal">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-l="es">Disponible · Remoto Chile / LATAM</span><span data-l="en">Available · Remote Chile / LATAM</span>
+            </p>
+            <h1 id="hero-title" class="reveal">Jonathan <span class="gold">Valdés</span></h1>
+            <p class="hero__role reveal mono" aria-live="polite">
+              <span class="hero__prompt" aria-hidden="true">&gt;</span>
+              <span data-typed>QA Automation Engineer</span><span class="caret" aria-hidden="true"></span>
+            </p>
+            <p class="hero__lead reveal">
+              <span data-l="es">Calidad, automatización y cloud para construir plataformas confiables. Más de 4 años automatizando pruebas web, mobile y APIs en banca, y casi 4 años operando, observando y optimizando una plataforma de integraciones para retail.</span>
+              <span data-l="en">Quality, automation and cloud to build reliable platforms. 4+ years automating web, mobile and API tests in banking, and nearly 4 years operating, observing and optimizing an integration platform for retail.</span>
+            </p>
+            <div class="cbtns">
+              <a class="cbtn" href="https://wa.me/56931367372?text=Hola%20Jonathan%2C%20vi%20tu%20portafolio%20y%20quiero%20conversar." target="_blank" rel="noopener noreferrer" data-wa>
+                <span class="cbtn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.8 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.8 1.8c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.7-.6c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.6v.5c0 .4-.3.9-.8 1.1-1 .5-2.5.3-4.3-1A10 10 0 0 1 9 11.6c-.8-1.4-.6-2.6-.2-3.3Z"/></svg></span>
+                <span class="cbtn__text"><span class="cbtn__label">WhatsApp</span><span class="cbtn__value">+56 9 3136 7372</span></span>
+                <span class="cbtn__arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="cbtn" href="mailto:contacto@jonathanvaldes.com">
+                <span class="cbtn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+                <span class="cbtn__text"><span class="cbtn__label"><span data-l="es">Correo</span><span data-l="en">Email</span></span><span class="cbtn__value">contacto@jonathanvaldes.com</span></span>
+                <span class="cbtn__arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <ul class="hero__social reveal" aria-label="Perfiles">
+              <li><a href="https://www.linkedin.com/in/jonathanvaldesosorio" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+              <li><a href="https://github.com/fraactal" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+              <li><a href="https://www.credly.com/users/jonathan-valdes-chile" target="_blank" rel="noopener noreferrer">Credly ↗</a></li>
             </ul>
-          </nav>
-
-          <div class="sidebar-contact">
-            <a class="sidebar-contact-link" href="mailto:jonathan.valdes.o@gmail.com">jonathan.valdes.o@gmail.com</a>
-            <a class="sidebar-contact-link" href="tel:+56983189234">+56 9 8318 9234</a>
-            <div class="sidebar-contact-line">Villarrica, Chile</div>
           </div>
 
-          <div class="sidebar-social" aria-label="Redes profesionales">
-            <a
-              class="sidebar-social-link"
-              href="https://www.linkedin.com/in/jonathanvaldesosorio"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <rect x="2" y="2" width="20" height="20" rx="6"></rect>
-                <path d="M8.2 10.1V17M8.2 7.4a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9ZM11.4 17v-3.9c0-1.3.7-2.1 1.8-2.1 1 0 1.6.7 1.6 2V17M11.4 10.1V17M14.8 10c-1.2 0-2 .6-2.5 1.3v-1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </a>
-            <a
-              class="sidebar-social-link"
-              href="https://github.com/fraactal"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12 3.4a8.6 8.6 0 0 0-2.7 16.8c.4.1.5-.2.5-.4v-1.5c-2.1.5-2.5-.9-2.5-.9-.3-.8-.8-1.1-.8-1.1-.7-.5 0-.5 0-.5.8.1 1.2.8 1.2.8.7 1.1 1.9.8 2.3.6.1-.5.3-.8.5-1-1.7-.2-3.5-.8-3.5-3.7 0-.8.3-1.5.8-2-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.3 7.3 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.5.8 1.2.8 2 0 2.9-1.8 3.5-3.5 3.7.3.3.5.8.5 1.5v2.2c0 .2.1.5.5.4A8.6 8.6 0 0 0 12 3.4Z" fill="currentColor"></path>
-              </svg>
-            </a>
-            <a
-              class="sidebar-social-link"
-              href="https://www.credly.com/users/jonathan-valdes-chile"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Credly"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <polygon points="12,2.8 18.4,6.5 18.4,13.8 12,17.5 5.6,13.8 5.6,6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></polygon>
-                <circle cx="12" cy="10.2" r="2.2" fill="currentColor"></circle>
-              </svg>
-            </a>
-            <a
-              class="sidebar-social-link"
-              href="https://wa.me/56983189234"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12 4.1a7.8 7.8 0 0 0-6.7 11.8l-1 3.5 3.6-.9A7.8 7.8 0 1 0 12 4.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-                <path d="M9.4 8.9c-.2 0-.4.1-.5.3-.3.4-.8 1-.8 1.8 0 .8.5 1.7.6 1.8.1.1 1.2 2 3 2.8 1.5.7 1.8.6 2.1.5.3-.1 1-.4 1.2-.8.1-.4.1-.7.1-.8-.1-.1-.3-.2-.6-.3l-1-.5c-.2-.1-.4-.1-.6.1l-.4.5c-.1.2-.4.2-.6.1-.6-.3-1.1-.7-1.5-1.3-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.4.1-.6l-.4-1c-.1-.2-.3-.7-.7-.7Z" fill="currentColor"></path>
-              </svg>
-            </a>
-          </div>
-
-          <a class="sidebar-signoff" href="#contacto" data-slide-target="contacto">© 2026 by Jonathan Valdés</a>
-
-          <!--div class="sidebar-footer">
-            <a
-              class="button button-primary"
-              href="assets/Jonathan_Valdes_2026.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-            >
-              Descargar CV
-            </a>
-          </div-->
+          <figure class="hero__photo reveal" data-parallax="0.12">
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <img src="/cv/assets/hero-jonathan.webp" alt="Retrato de Jonathan Valdés" width="1086" height="1448" fetchpriority="high" />
+          </figure>
         </div>
-      </aside>
+      </section>
 
-      <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
-
-      <main id="main-content" class="main-panel">
-        <header class="mobile-topbar">
-          <button
-            class="menu-toggle"
-            id="menu-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="sidebar"
-            aria-label="Abrir menú lateral"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-          <div class="mobile-topbar-copy">
-            <strong>Jonathan Valdés</strong>
-            <span>Software Engineer • DevOps • Middleware • Cloud</span>
+      <!-- METRICS -->
+      <section class="metrics" id="metricas" aria-label="Métricas">
+        <div class="wrap metrics__grid">
+          <div class="metric reveal">
+            <p class="metric__value"><span data-count="100">0</span>+</p>
+            <p class="metric__label"><span data-l="es">casos de prueba end to end automatizados</span><span data-l="en">automated end-to-end test cases</span></p>
+            <p class="metric__ctx mono"><span data-l="es">Base2 · Banco de Chile · app Mi Pago</span><span data-l="en">Base2 · Banco de Chile · Mi Pago app</span></p>
           </div>
-        </header>
-
-        <div class="slides-shell">
-          <div class="slides-track" id="slides-track">
-            <section class="slide slide-hero" id="inicio" data-slide="inicio" aria-labelledby="hero-title">
-              <div class="slide-frame hero-layout">
-                <div class="hero-copy">
-                  <h1 id="hero-title">Jonathan Valdés</h1>
-                  <p class="hero-role">Software Engineer | DevOps | Middleware | Cloud</p>
-                  <p class="hero-lead">
-                    Ingeniero de Software orientado a la integración de plataformas,
-                    automatización de procesos, observabilidad y continuidad operacional.
-                  </p>
-                  <p class="hero-support">
-                    Experiencia en desarrollo, QA automatizado, plataformas middleware,
-                    procesos ETL, optimización cloud, dashboards operacionales y despliegue
-                    de soluciones tecnológicas en ambientes corporativos.
-                  </p>
-                </div>
-
-                <aside class="hero-visual" aria-label="Fotografía profesional">
-                  <div class="hero-photo-card">
-                    <picture class="hero-photo">
-                      <source srcset="assets/hero-jonathan.webp" type="image/webp" />
-                      <img
-                        src="assets/hero-jonathan.jpg"
-                        alt="Retrato profesional de Jonathan Valdés"
-                        width="600"
-                        height="800"
-                        loading="eager"
-                        fetchpriority="high"
-                        decoding="async"
-                      />
-                    </picture>
-                  </div>
-                </aside>
-              </div>
-            </section>
-
-            <section class="slide" id="perfil" data-slide="perfil" aria-labelledby="perfil-title">
-              <div class="slide-frame">
-                <div class="section-intro section-intro-compact">
-                  <h2 id="perfil-title">Sobre mí</h2>
-                </div>
-
-                <article class="vision-panel vision-panel-inline" aria-labelledby="vision-title">
-                  <span class="vision-quote-mark" aria-hidden="true">“</span>
-                  <h3 id="vision-title">Visión</h3>
-                  <p>
-                    “Proyectarme hacia roles de mayor responsabilidad técnica, combinando desarrollo, automatización, cloud, observabilidad y seguridad para construir soluciones confiables, sostenibles y con impacto real en la operación y evolución de los negocios.”
-                  </p>
-                </article>
-
-                <div class="profile-layout">
-                  <article class="panel panel-feature">
-                    <p>
-                      Soy Ingeniero de Software con experiencia en desarrollo de soluciones,
-                      administración de plataformas middleware, automatización de procesos,
-                      observabilidad y entornos cloud. He participado en iniciativas de
-                      continuidad operacional, migración de datos, optimización de recursos,
-                      implementación de dashboards y automatización de pruebas en ambientes corporativos.
-                    </p>
-                    <p>
-                      Aporto una mirada integral para analizar problemas técnicos, proponer
-                      mejoras sostenibles y participar en equipos donde se requiera integrar
-                      desarrollo, operación, calidad y seguridad. Me caracterizo por un enfoque
-                      metódico, capacidad de adaptación, orientación a resultados y disposición
-                      para asumir desafíos técnicos de mayor complejidad.
-                    </p>
-                  </article>
-
-                  <div class="benefit-list">
-                    <article class="benefit-card">
-                      <h3>Análisis y resolución</h3>
-                      <p>Análisis estructurado de incidentes, cuellos de botella y problemas técnicos con foco en continuidad operacional.</p>
-                    </article>
-                    <article class="benefit-card">
-                      <h3>Automatización operativa</h3>
-                      <p>Implementación de automatizaciones orientadas a reducir trabajo manual, errores repetitivos y tiempos de respuesta.</p>
-                    </article>
-                    <article class="benefit-card">
-                      <h3>Visión integral</h3>
-                      <p>Capacidad para integrar desarrollo, plataformas, observabilidad y aseguramiento de calidad en iniciativas técnicas.</p>
-                    </article>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section class="slide" id="experiencia" data-slide="experiencia" aria-labelledby="experiencia-title">
-              <div class="slide-frame">
-                <div class="section-intro section-intro-compact">
-                  <h2 id="experiencia-title">Experiencia laboral</h2>
-                  <p>Experiencia real en continuidad operacional, automatización, QA, middleware, observabilidad y soporte de plataformas corporativas.</p>
-                </div>
-
-                <div class="timeline">
-                  <article class="timeline-card">
-                    <div class="timeline-head">
-                      <div>
-                        <p class="timeline-period">Septiembre 2022 – Actualidad</p>
-                        <h3>Ingeniero de Software / Middleware</h3>
-                        <p class="timeline-company">Darts-TI / Cliente Walmart</p>
-                      </div>
-                      <span class="timeline-tag">Middleware &amp; Cloud</span>
-                    </div>
-                    <p class="timeline-summary">
-                      Administración y continuidad operacional de plataforma de integraciones, con monitoreo de servidores Linux y Windows y foco en soluciones internas.
-                    </p>
-                    <div class="timeline-columns">
-                      <div>
-                        <h4>Responsabilidades</h4>
-                        <ul class="bullet-list">
-                          <li>Administración y continuidad operacional de plataformas de integración.</li>
-                          <li>Monitoreo de servidores Linux y Windows.</li>
-                          <li>Desarrollo de soluciones para métricas y KPIs mediante Grafana e InfluxDB.</li>
-                          <li>Construcción de proceso ETL en Python para migración de datos desde AWS Bucket hacia Azure.</li>
-                          <li>Participación en optimización cloud y reducción de recursos.</li>
-                          <li>Apoyo en migración y decomiso de infraestructura legacy hacia ambientes cloud corporativos.</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4>Logros destacados</h4>
-                        <ul class="bullet-list bullet-list-accent">
-                          <li>Dashboards y KPIs implementados en 6 áreas de la gerencia.</li>
-                          <li>Automatización ETL en Python para integración y migración entre AWS y Azure.</li>
-                          <li>Reducción aproximada de 30% en costos anuales de plataforma Azure.</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="timeline-card">
-                    <div class="timeline-head">
-                      <div>
-                        <p class="timeline-period">Junio 2020 – Septiembre 2022</p>
-                        <h3>Analista QA Automatizador</h3>
-                        <p class="timeline-company">Base2 Ltda. / Cliente Banco de Chile</p>
-                      </div>
-                      <span class="timeline-tag">QA Automation</span>
-                    </div>
-                    <p class="timeline-summary">
-                      Automatización de pruebas funcionales para aplicación Mi Pago en iOS y Android, junto con pruebas sobre microservicios y APIs REST.
-                    </p>
-                    <ul class="bullet-list">
-                      <li>Automatización de pruebas funcionales en aplicaciones mobile.</li>
-                      <li>Automatización de pruebas sobre microservicios y APIs REST.</li>
-                      <li>Uso de Postman, Newman, Gherkin y enfoque BDD.</li>
-                      <li>Construcción, refactorización y mantenimiento de scripts de automatización.</li>
-                      <li>Gestión de backlog, ramas de desarrollo, análisis de ejecución y documentación de certificación.</li>
-                    </ul>
-                  </article>
-
-                  <article class="timeline-card">
-                    <div class="timeline-head">
-                      <div>
-                        <p class="timeline-period">Mayo 2018 – Junio 2020</p>
-                        <h3>Analista QA Agile</h3>
-                        <p class="timeline-company">3IT / Cliente Banco de Chile</p>
-                      </div>
-                      <span class="timeline-tag">Quality Assurance</span>
-                    </div>
-                    <p class="timeline-summary">
-                      Validación de aplicaciones web y mobile, definición de casos de prueba y línea base para automatización.
-                    </p>
-                    <ul class="bullet-list">
-                      <li>Automatización con Selenium y Java.</li>
-                      <li>Pruebas de carga con JMeter.</li>
-                      <li>Revisión de frontend, servicios, bases de datos y logs.</li>
-                      <li>Gestión de evidencias y documentación de certificación.</li>
-                      <li>Uso de Jira, Zephyr y ALM.</li>
-                    </ul>
-                  </article>
-
-                  <article class="timeline-card">
-                    <div class="timeline-head">
-                      <div>
-                        <p class="timeline-period">Noviembre 2014 – Abril 2018</p>
-                        <h3>Desarrollador</h3>
-                        <p class="timeline-company">CasChile S.A. de I.</p>
-                      </div>
-                      <span class="timeline-tag">Desarrollo</span>
-                    </div>
-                    <p class="timeline-summary">
-                      Desarrollo y mantenimiento de sistemas de gestión pública para áreas de tránsito y asistencia social de municipalidades de Chile.
-                    </p>
-                    <ul class="bullet-list">
-                      <li>Análisis de requerimientos.</li>
-                      <li>Modelado de datos.</li>
-                      <li>Diseño de casos de uso y prototipos.</li>
-                      <li>Desarrollo y mantenimiento de software.</li>
-                      <li>Testing y documentación.</li>
-                    </ul>
-                  </article>
-                </div>
-              </div>
-            </section>
-
-            <section class="slide" id="stack" data-slide="stack" aria-labelledby="stack-title">
-              <div class="slide-frame">
-                <div class="section-intro section-intro-compact">
-                  <h2 id="stack-title">Tecnologías clave</h2>
-                </div>
-
-                <div class="stack-grid">
-                  <article class="stack-card">
-                    <h3>Plataformas e infraestructura</h3>
-                    <div class="tag-group">
-                      <span class="tag">Linux</span><span class="tag">Windows Server</span><span class="tag">Docker</span>
-                      <span class="tag">Kubernetes</span><span class="tag">Git</span><span class="tag">Bitbucket</span>
-                      <span class="tag">Terraform</span><span class="tag">IaC</span>
-                    </div>
-                  </article>
-                  <article class="stack-card">
-                    <h3>Desarrollo e integración</h3>
-                    <div class="tag-group">
-                      <span class="tag">Python</span><span class="tag">Bash</span><span class="tag">Java</span>
-                      <span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">React</span>
-                      <span class="tag">FastAPI</span><span class="tag">Flutter</span><span class="tag">APIs REST</span>
-                    </div>
-                  </article>
-                  <article class="stack-card">
-                    <h3>Bases de datos</h3>
-                    <div class="tag-group">
-                      <span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">SQL Server</span>
-                      <span class="tag">Oracle</span>
-                    </div>
-                  </article>
-                  <article class="stack-card">
-                    <h3>Automatización QA</h3>
-                    <div class="tag-group">
-                      <span class="tag">Selenium</span><span class="tag">Appium</span><span class="tag">Postman</span>
-                      <span class="tag">Newman</span><span class="tag">Gherkin</span><span class="tag">BDD</span>
-                      <span class="tag">JMeter</span><span class="tag">Zephyr</span><span class="tag">ALM</span>
-                    </div>
-                  </article>
-                  <article class="stack-card">
-                    <h3>DevOps y entrega continua</h3>
-                    <div class="tag-group">
-                      <span class="tag">Jenkins</span><span class="tag">Bamboo</span><span class="tag">Bitbucket</span>
-                      <span class="tag">Git</span><span class="tag">CI/CD</span><span class="tag">Jira</span><span class="tag">Confluence</span>
-                    </div>
-                  </article>
-                  <article class="stack-card">
-                    <h3>Observabilidad</h3>
-                    <div class="tag-group">
-                      <span class="tag">Grafana</span><span class="tag">InfluxDB</span><span class="tag">Loki</span>
-                      <span class="tag">Prometheus</span><span class="tag">Telegraf</span>
-                    </div>
-                  </article>
-                  <article class="stack-card">
-                    <h3>Cloud</h3>
-                    <div class="tag-group">
-                      <span class="tag">AWS Cloud Foundations</span>
-                      <span class="tag">AWS Cloud Architecture</span><span class="tag">Azure Fundamentals</span>
-                    </div>
-                  </article>
-                  <article class="stack-card">
-                    <h3>DevSecOps</h3>
-                    <div class="tag-group">
-                      <span class="tag">SonarCloud</span><span class="tag">Trivy</span><span class="tag">OWASP Dependency Check</span>
-                      <span class="tag">Snyk</span><span class="tag">SAST</span><span class="tag">SCA</span><span class="tag">Quality Gates</span>
-                    </div>
-                  </article>
-                  <article class="stack-card">
-                    <h3>Metodologías</h3>
-                    <div class="tag-group">
-                      <span class="tag">Scrum</span><span class="tag">Kanban</span><span class="tag">Metodologías ágiles</span>
-                      <span class="tag">Documentación técnica</span>
-                    </div>
-                  </article>
-                </div>
-              </div>
-            </section>
-
-            <section class="slide" id="proyectos" data-slide="proyectos" aria-labelledby="proyectos-title">
-              <div class="slide-frame">
-                <div class="section-intro section-intro-compact">
-                  <h2 id="proyectos-title">Proyectos 2025 - 2026</h2>
-                </div>
-
-                <div class="project-grid">
-                  <article class="project-card premium-card">
-                    <div class="project-top">
-                      <div>
-                        <h3>Stack de observabilidad operacional</h3>
-                      </div>
-                      <span class="status-pill">Monitoreo</span>
-                    </div>
-                    <dl class="project-breakdown">
-                      <div><dt>Contexto</dt><dd>Necesidad de monitoreo y trazabilidad para plataformas técnicas.</dd></div>
-                      <div><dt>Problema</dt><dd>Falta de visibilidad centralizada sobre indicadores, eventos y comportamiento operacional.</dd></div>
-                      <div><dt>Solución</dt><dd>Implementación de un stack de observabilidad para métricas, logs y monitoreo.</dd></div>
-                      <div><dt>Tecnologías</dt><dd>Grafana, InfluxDB, Prometheus, Loki y Telegraf.</dd></div>
-                      <div><dt>Resultado</dt><dd>Mayor visibilidad operacional y soporte a decisiones técnicas mediante KPIs y dashboards.</dd></div>
-                    </dl>
-                  </article>
-
-                  <article class="project-card premium-card">
-                    <div class="project-top">
-                      <div>
-                        <h3>Automatización ETL y migración de datos</h3>
-                      </div>
-                      <span class="status-pill">Integración</span>
-                    </div>
-                    <dl class="project-breakdown">
-                      <div><dt>Contexto</dt><dd>Procesos de integración y traslado de datos entre plataformas cloud.</dd></div>
-                      <div><dt>Problema</dt><dd>Necesidad de mover información de forma controlada, trazable y con manejo de errores.</dd></div>
-                      <div><dt>Solución</dt><dd>Automatización de proceso ETL en Python con procesamiento de archivos JSONL, validaciones y control de errores.</dd></div>
-                      <div><dt>Tecnologías</dt><dd>Python, ETL, JSONL, AWS, Azure, Bash y scripting.</dd></div>
-                      <div><dt>Resultado</dt><dd>Migraciones más repetibles, trazables y seguras para el equipo operativo.</dd></div>
-                    </dl>
-                  </article>
-
-                  <article class="project-card premium-card">
-                    <div class="project-top">
-                      <div>
-                        <h3>Laboratorio DevSecOps</h3>
-                      </div>
-                      <span class="status-pill">Seguridad</span>
-                    </div>
-                    <dl class="project-breakdown">
-                      <div><dt>Contexto</dt><dd>Necesidad de incorporar controles de seguridad al flujo de desarrollo.</dd></div>
-                      <div><dt>Problema</dt><dd>Falta de análisis automatizado de código, dependencias e imágenes Docker.</dd></div>
-                      <div><dt>Solución</dt><dd>Implementación de controles SAST, SCA, análisis de imágenes y quality gates dentro de pipelines.</dd></div>
-                      <div><dt>Tecnologías</dt><dd>SonarCloud, Trivy, OWASP Dependency Check, Snyk, Docker y CI/CD.</dd></div>
-                      <div><dt>Resultado</dt><dd>Base técnica para aplicar prácticas DevSecOps en proyectos reales.</dd></div>
-                    </dl>
-                  </article>
-
-                  <article class="project-card premium-card">
-                    <div class="project-top">
-                      <div>
-                        <h3>Plataforma web de sustentabilidad</h3>
-                      </div>
-                      <span class="status-pill">Web</span>
-                    </div>
-                    <dl class="project-breakdown">
-                      <div><dt>Contexto</dt><dd>Construcción de una plataforma web moderna para un proyecto de sustentabilidad.</dd></div>
-                      <div><dt>Problema</dt><dd>Necesidad de centralizar información, cálculos y reportes en una solución mantenible.</dd></div>
-                      <div><dt>Solución</dt><dd>Implementación de plataforma web con frontend, backend, base de datos, contenedores e infraestructura cloud.</dd></div>
-                      <div><dt>Tecnologías</dt><dd>FastAPI, React, PostgreSQL, Docker Compose, AWS y Terraform.</dd></div>
-                      <div><dt>Resultado</dt><dd>Base funcional para gestión de información, reportes y crecimiento progresivo de la plataforma.</dd></div>
-                    </dl>
-                  </article>
-
-                  <article class="project-card premium-card project-card-featured">
-                    <div class="project-top">
-                      <div class="project-title-row">
-                        <h3>Cofundador / Vesta ESG</h3>
-                        <a
-                          class="project-inline-link"
-                          href="https://app.beta.vesta-esg.com"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          app.beta.vesta-esg.com
-                        </a>
-                      </div>
-                      <span class="status-pill">SaaS</span>
-                    </div>
-                    <dl class="project-breakdown">
-                      <div><dt>Contexto</dt><dd>Plataforma orientada al cálculo de huella de carbono, gestión de consumos y automatización de reportes ESG.</dd></div>
-                      <div><dt>Problema</dt><dd>Las organizaciones requieren herramientas simples para registrar información ambiental, consolidar datos y generar reportes de sostenibilidad.</dd></div>
-                      <div><dt>Solución</dt><dd>Desarrollo de una plataforma para cálculo de huella de carbono, gestión de consumos, organización por proyectos/campus y generación de reportes ESG.</dd></div>
-                      <div><dt>Tecnologías</dt><dd>FastAPI, React, PostgreSQL, Docker, AWS, Terraform, CI/CD y herramientas de observabilidad.</dd></div>
-                      <div><dt>Resultado</dt><dd>Proyecto de emprendimiento tecnológico con foco en sostenibilidad, automatización de reportes y evolución hacia una plataforma SaaS.</dd></div>
-                    </dl>
-                  </article>
-                </div>
-              </div>
-            </section>
-
-            <section class="slide" id="formacion" data-slide="formacion" aria-labelledby="formacion-title">
-              <div class="slide-frame">
-                <div class="section-intro section-intro-compact">
-                  <h2 id="formacion-title">Formación y certificaciones</h2>
-                </div>
-
-                <div class="education-groups">
-                  <section class="education-group" aria-labelledby="formacion-academica-title">
-                    <div class="education-group-head">
-                      <h3 id="formacion-academica-title">Formación académica</h3>
-                    </div>
-                    <div class="education-grid education-grid-balanced">
-                      <article class="education-card">
-                        <h4>Analista Programador</h4>
-                        <p>Instituto Profesional INACAP</p>
-                        <span class="status-pill">2019 – 2021 • Titulado</span>
-                      </article>
-                      <article class="education-card">
-                        <h4>Analista Programador Computacional</h4>
-                        <p>Instituto Profesional DUOC UC</p>
-                        <span class="status-pill">2010 – 2014 • Estudios incompletos</span>
-                      </article>
-                    </div>
-                  </section>
-
-                  <section class="education-group" aria-labelledby="diplomados-title">
-                    <div class="education-group-head">
-                      <h3 id="diplomados-title">Diplomados</h3>
-                    </div>
-                    <div class="education-grid education-grid-balanced">
-                      <article class="education-card">
-                        <h4>Diplomado en DevSecOps</h4>
-                        <p>USACH</p>
-                        <span class="status-pill">2025 – 2026</span>
-                      </article>
-                    </div>
-                  </section>
-
-                  <section class="education-group" aria-labelledby="cursos-title">
-                    <div class="education-group-head">
-                      <h3 id="cursos-title">Cursos y formación complementaria</h3>
-                    </div>
-                    <div class="education-grid education-grid-balanced">
-                      <article class="education-card">
-                        <h4>AWS Cloud Foundations CLF-C02</h4>
-                        <p>AWS Academy</p>
-                      </article>
-                      <article class="education-card">
-                        <h4>AWS Cloud Architecture SAA-C03</h4>
-                        <p>AWS Academy</p>
-                      </article>
-                      <article class="education-card">
-                        <h4>Azure Fundamentals AZ900</h4>
-                        <p>Plataforma Udemy</p>
-                      </article>
-                      <article class="education-card">
-                        <h4>Metodología Ágil Scrum</h4>
-                        <p>Certiprof</p>
-                      </article>
-                    </div>
-                  </section>
-
-                </div>
-              </div>
-            </section>
-
-            <section class="slide" id="contacto" data-slide="contacto" aria-labelledby="contacto-title">
-              <div class="slide-frame">
-                <div class="section-intro section-intro-compact">
-                  <p class="eyebrow">Contacto</p>
-                  <h2 id="contacto-title">Hablemos de tu próximo proyecto</h2>
-                  <p>Disponible para oportunidades profesionales, proyectos de desarrollo, automatización, observabilidad, cloud e integración de plataformas.</p>
-                </div>
-
-                <div class="contact-grid contact-grid-compact">
-                  <article class="panel contact-form-card contact-form-card-full">
-                    <form class="contact-form contact-form-compact" id="contact-form" novalidate>
-                      <div class="contact-form-grid">
-                        <div class="form-field">
-                          <label for="contact-name">Nombre</label>
-                          <input id="contact-name" name="name" type="text" autocomplete="name" required />
-                        </div>
-
-                        <div class="form-field">
-                          <label for="contact-email">Email</label>
-                          <input id="contact-email" name="email" type="email" autocomplete="email" required />
-                        </div>
-
-                        <div class="form-field">
-                          <label for="contact-phone">Teléfono opcional</label>
-                          <input id="contact-phone" name="phone" type="tel" autocomplete="tel" />
-                        </div>
-
-                        <div class="form-field">
-                          <label for="contact-service">Motivo de contacto</label>
-                          <select id="contact-service" name="service" required>
-                            <option value="">Selecciona una opción</option>
-                            <option value="Oportunidad laboral">Oportunidad laboral</option>
-                            <option value="Proyecto tecnológico">Proyecto tecnológico</option>
-                            <option value="Consultoría técnica">Consultoría técnica</option>
-                            <option value="Colaboración">Colaboración</option>
-                            <option value="Otro">Otro</option>
-                          </select>
-                        </div>
-
-                        <div class="form-field form-field-message">
-                          <label for="contact-message">Mensaje</label>
-                          <textarea id="contact-message" name="message" rows="4" maxlength="2000" required></textarea>
-                        </div>
-                      </div>
-
-                      <div class="form-field form-field-honeypot" aria-hidden="true">
-                        <label for="contact-company">Empresa</label>
-                        <input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off" />
-                      </div>
-
-                      <label class="form-consent">
-                        <input id="contact-consent" name="consent" type="checkbox" required />
-                        <span>Acepto que mis datos sean utilizados para responder este contacto profesional.</span>
-                      </label>
-
-                      <div class="contact-actions contact-actions-single">
-                        <button class="button button-primary" id="contact-submit" type="submit">Enviar mensaje</button>
-                      </div>
-
-                      <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
-                    </form>
-                  </article>
-                </div>
-              </div>
-            </section>
+          <div class="metric reveal">
+            <p class="metric__value">~<span data-count="30">0</span>%</p>
+            <p class="metric__label"><span data-l="es">menos costo anual en Azure, apoyando la migración y el decomiso de infraestructura legacy</span><span data-l="en">lower annual Azure cost, supporting legacy migration and decommissioning</span></p>
+            <p class="metric__ctx mono"><span data-l="es">Darts-TI · Walmart · plataforma middleware</span><span data-l="en">Darts-TI · Walmart · middleware platform</span></p>
+          </div>
+          <div class="metric reveal">
+            <p class="metric__value"><span data-count="40">0</span>+</p>
+            <p class="metric__label"><span data-l="es">personas de 6 áreas usando los dashboards de observabilidad que diseñé</span><span data-l="en">people across 6 teams using the observability dashboards I designed</span></p>
+            <p class="metric__ctx mono"><span data-l="es">Darts-TI · Walmart · Grafana, Loki, InfluxDB</span><span data-l="en">Darts-TI · Walmart · Grafana, Loki, InfluxDB</span></p>
+          </div>
+          <div class="metric reveal">
+            <p class="metric__value"><span data-count="96">0</span>%</p>
+            <p class="metric__label"><span data-l="es">de cobertura de pruebas en el backend</span><span data-l="en">backend test coverage</span></p>
+            <p class="metric__ctx mono"><span data-l="es">Vesta ESG · proyecto propio · FastAPI</span><span data-l="en">Vesta ESG · own project · FastAPI</span></p>
           </div>
         </div>
+      </section>
 
-        <div class="floating-controls" aria-label="Controles de navegación entre secciones">
-          <button class="control-button" id="prev-slide" type="button" aria-label="Sección anterior">Anterior</button>
-          <div class="carousel-indicators" id="carousel-indicators" aria-hidden="true"></div>
-          <button class="control-button" id="next-slide" type="button" aria-label="Siguiente sección">Siguiente</button>
+      <!-- PROFILE -->
+      <section class="section" id="perfil" aria-labelledby="perfil-title">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="mono kicker">01 / <span data-l="es">perfil</span><span data-l="en">profile</span></p>
+            <h2 id="perfil-title"><span data-l="es">Dos ejes, una misma obsesión: <em>que funcione en producción.</em></span><span data-l="en">Two tracks, one obsession: <em>it has to work in production.</em></span></h2>
+          </header>
+
+          <div class="axes">
+            <article class="axis reveal">
+              <p class="mono axis__tag">quality_engineering</p>
+              <h3>QA Automation · SDET</h3>
+              <p>
+                <span data-l="es">Automatización web, mobile y de APIs para la banca: Selenium + Java, Appium (iOS/Android), Playwright + Python, Postman/Newman, BDD/Gherkin y pruebas de carga con JMeter, integradas en CI/CD.</span>
+                <span data-l="en">Web, mobile and API automation for banking: Selenium + Java, Appium (iOS/Android), Playwright + Python, Postman/Newman, BDD/Gherkin and JMeter load testing, wired into CI/CD.</span>
+              </p>
+              <ul class="tags">
+                <li>Selenium WebDriver</li><li>Appium</li><li>Playwright</li><li>API Testing</li><li>BDD</li><li>JMeter</li><li>Regression</li>
+              </ul>
+            </article>
+            <article class="axis reveal">
+              <p class="mono axis__tag">cloud_operations</p>
+              <h3>Cloud Ops · Observability</h3>
+              <p>
+                <span data-l="es">Continuidad operacional de una plataforma middleware sobre Linux y Windows, observabilidad con Grafana, Loki, InfluxDB y Prometheus, ETL en Python de AWS S3 a Azure y optimización de costos cloud.</span>
+                <span data-l="en">Operational continuity of a middleware platform on Linux and Windows, observability with Grafana, Loki, InfluxDB and Prometheus, Python ETL from AWS S3 to Azure, and cloud cost optimization.</span>
+              </p>
+              <ul class="tags">
+                <li>AWS</li><li>Azure</li><li>Docker</li><li>Grafana</li><li>Loki</li><li>Python</li><li>Troubleshooting</li>
+              </ul>
+            </article>
+          </div>
+
+          <blockquote class="vision reveal">
+            <p>
+              <span data-l="es">“Busco roles donde pueda combinar calidad, automatización y cloud para construir soluciones confiables.”</span>
+              <span data-l="en">“I’m looking for roles where I can combine quality, automation and cloud to build reliable solutions.”</span>
+            </p>
+          </blockquote>
+
+          <ul class="traits">
+            <li class="reveal"><b><span data-l="es">Análisis y resolución</span><span data-l="en">Analysis &amp; troubleshooting</span></b><span data-l="es">Diagnóstico de incidentes correlacionando frontend, servicios, datos, métricas y logs.</span><span data-l="en">Incident diagnosis by correlating frontend, services, data, metrics and logs.</span></li>
+            <li class="reveal"><b><span data-l="es">Automatización con criterio</span><span data-l="en">Automation with judgment</span></b><span data-l="es">Menos trabajo manual, menos errores repetidos y respuestas más rápidas.</span><span data-l="en">Less manual work, fewer repeated errors and faster response times.</span></li>
+            <li class="reveal"><b><span data-l="es">Visión de punta a punta</span><span data-l="en">End-to-end view</span></b><span data-l="es">Desarrollo, operación, calidad y seguridad en una misma conversación.</span><span data-l="en">Development, operations, quality and security in the same conversation.</span></li>
+          </ul>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="section" id="experiencia" aria-labelledby="exp-title">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="mono kicker">02 / <span data-l="es">experiencia</span><span data-l="en">experience</span></p>
+            <h2 id="exp-title"><span data-l="es">Experiencia en ambientes críticos</span><span data-l="en">Experience in critical environments</span></h2>
+          </header>
+
+          <ol class="timeline" data-timeline>
+            <li class="timeline__rail" aria-hidden="true"><span data-timeline-fill></span></li>
+
+            <li class="job reveal">
+              <p class="job__date mono"><span data-l="es">Sep 2022 – Jun 2026</span><span data-l="en">Sep 2022 – Jun 2026</span></p>
+              <div class="job__card">
+                <p class="mono job__area">middleware · observability · cloud</p>
+                <h3><span data-l="es">Software Engineer / Middleware</span><span data-l="en">Software Engineer / Middleware</span></h3>
+                <p class="job__org">Darts-TI · <span data-l="es">Cliente</span><span data-l="en">Client</span> Walmart</p>
+                <ul>
+                  <li><span data-l="es">Continuidad operacional de una plataforma de integraciones middleware sobre Linux y Windows.</span><span data-l="en">Operational continuity of a middleware integration platform on Linux and Windows.</span></li>
+                  <li><span data-l="es">Diseño de observabilidad con Docker, Grafana, Loki e InfluxDB, usada por 6 áreas y más de 40 personas.</span><span data-l="en">Designed observability with Docker, Grafana, Loki and InfluxDB, used by 6 teams and 40+ people.</span></li>
+                  <li><span data-l="es">Automatización con Python y Playwright para obtener, procesar y distribuir métricas y KPIs.</span><span data-l="en">Python and Playwright automation to collect, process and distribute metrics and KPIs.</span></li>
+                  <li><span data-l="es">ETL en Python para migrar datos de AWS S3 a Azure, con manejo de errores, trazabilidad y validaciones.</span><span data-l="en">Python ETL to migrate data from AWS S3 to Azure, with error handling, traceability and validations.</span></li>
+                  <li><span data-l="es">Análisis operacional con Ollama, Docker y n8n, con anotaciones automáticas en Grafana.</span><span data-l="en">Operational analysis with Ollama, Docker and n8n, with automatic Grafana annotations.</span></li>
+                </ul>
+                <p class="job__win"><span data-l="es">Apoyo en la migración y el decomiso de infraestructura legacy → reducción aproximada de <b>30%</b> en costos anuales de Azure.</span><span data-l="en">Supported legacy infrastructure migration and decommissioning → approx. <b>30%</b> reduction in annual Azure costs.</span></p>
+              </div>
+            </li>
+
+            <li class="job reveal">
+              <p class="job__date mono"><span data-l="es">Jun 2020 – Sep 2022</span><span data-l="en">Jun 2020 – Sep 2022</span></p>
+              <div class="job__card">
+                <p class="mono job__area">qa automation · mobile · api</p>
+                <h3><span data-l="es">Analista QA Automatizador</span><span data-l="en">QA Automation Analyst</span></h3>
+                <p class="job__org">Base2 Ltda. · <span data-l="es">Cliente</span><span data-l="en">Client</span> Banco de Chile</p>
+                <ul>
+                  <li><span data-l="es">Automatización funcional de la app Mi Pago en iOS y Android con Appium, incluida regresión y no impacto.</span><span data-l="en">Functional automation of the Mi Pago app on iOS and Android with Appium, including regression and no-impact testing.</span></li>
+                  <li><span data-l="es">Automatización y validación de microservicios y APIs REST con Postman y Newman.</span><span data-l="en">Automated validation of microservices and REST APIs with Postman and Newman.</span></li>
+                  <li><span data-l="es">Escenarios BDD/Gherkin para reglas de negocio y criterios de aceptación.</span><span data-l="en">BDD/Gherkin scenarios for business rules and acceptance criteria.</span></li>
+                  <li><span data-l="es">Suites reutilizables para más de 100 casos end to end, con Git, Bitbucket y CI.</span><span data-l="en">Reusable suites covering 100+ end-to-end cases, with Git, Bitbucket and CI.</span></li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="job reveal">
+              <p class="job__date mono"><span data-l="es">May 2018 – Jun 2020</span><span data-l="en">May 2018 – Jun 2020</span></p>
+              <div class="job__card">
+                <p class="mono job__area">quality assurance · performance</p>
+                <h3><span data-l="es">Analista QA Agile</span><span data-l="en">Agile QA Analyst</span></h3>
+                <p class="job__org">3IT · <span data-l="es">Cliente</span><span data-l="en">Client</span> Banco de Chile</p>
+                <ul>
+                  <li><span data-l="es">Línea base de automatización UI con Selenium + Java para flujos críticos.</span><span data-l="en">Built the UI automation baseline with Selenium + Java for critical flows.</span></li>
+                  <li><span data-l="es">Pruebas de carga y rendimiento con JMeter.</span><span data-l="en">Load and performance testing with JMeter.</span></li>
+                  <li><span data-l="es">Investigación de defectos en frontend, servicios, bases de datos y logs; gestión en Jira, Zephyr y ALM.</span><span data-l="en">Defect investigation across frontend, services, databases and logs; managed in Jira, Zephyr and ALM.</span></li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="job reveal">
+              <p class="job__date mono"><span data-l="es">Nov 2014 – Abr 2018</span><span data-l="en">Nov 2014 – Apr 2018</span></p>
+              <div class="job__card">
+                <p class="mono job__area">software development</p>
+                <h3><span data-l="es">Desarrollador de Software</span><span data-l="en">Software Developer</span></h3>
+                <p class="job__org">CasChile S.A. de I.</p>
+                <ul>
+                  <li><span data-l="es">Sistemas de gestión pública para tránsito y asistencia social de municipios, en C#, VB6 y VB.NET.</span><span data-l="en">Public-sector management systems for municipal traffic and social services, in C#, VB6 and VB.NET.</span></li>
+                  <li><span data-l="es">Modelado de datos, casos de uso, testing y documentación con SQL Server.</span><span data-l="en">Data modeling, use cases, testing and documentation with SQL Server.</span></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="section" id="proyectos" aria-labelledby="proj-title">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="mono kicker">03 / <span data-l="es">proyectos 2025–2026</span><span data-l="en">projects 2025–2026</span></p>
+            <h2 id="proj-title"><span data-l="es">Lo que construyo cuando nadie me lo pide</span><span data-l="en">What I build when nobody asks me to</span></h2>
+          </header>
+
+          <div class="projects">
+            <article class="project project--feature reveal">
+              <div class="project__top">
+                <p class="mono project__type">SaaS · <span data-l="es">cofundador</span><span data-l="en">co-founder</span></p>
+                <a class="project__link mono" href="https://app.vesta-esg.com" target="_blank" rel="noopener noreferrer">app.vesta-esg.com ↗</a>
+              </div>
+              <h3>Vesta ESG</h3>
+              <p><span data-l="es">Plataforma de huella de carbono, gestión de consumos y reportes ESG. Desarrollo, pruebas funcionales, de API, de regresión e integración, y despliegue con validación post-deploy en AWS EC2 (staging).</span><span data-l="en">Carbon-footprint, consumption-tracking and ESG reporting platform. Development, functional, API, regression and integration testing, plus deployment with post-deploy validation on AWS EC2 (staging).</span></p>
+              <p class="project__result"><b>96%</b> <span data-l="es">de cobertura en backend</span><span data-l="en">backend test coverage</span></p>
+              <ul class="tags"><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>AWS</li><li>Terraform</li><li>CI/CD</li><li>Playwright</li></ul>
+            </article>
+
+            <article class="project reveal">
+              <p class="mono project__type"><span data-l="es">observabilidad</span><span data-l="en">observability</span></p>
+              <h3><span data-l="es">Stack de observabilidad operacional</span><span data-l="en">Operational observability stack</span></h3>
+              <p><span data-l="es">Métricas, logs y dashboards centralizados para dar visibilidad a plataformas técnicas y apoyar decisiones con KPIs.</span><span data-l="en">Centralized metrics, logs and dashboards to give visibility into technical platforms and support KPI-driven decisions.</span></p>
+              <ul class="tags"><li>Grafana</li><li>InfluxDB</li><li>Prometheus</li><li>Loki</li><li>Telegraf</li></ul>
+            </article>
+
+            <article class="project reveal">
+              <p class="mono project__type">devsecops</p>
+              <h3><span data-l="es">Laboratorio DevSecOps</span><span data-l="en">DevSecOps lab</span></h3>
+              <p><span data-l="es">Controles SAST, SCA, análisis de imágenes Docker y quality gates dentro de pipelines, como parte del diplomado en USACH.</span><span data-l="en">SAST, SCA, Docker image scanning and quality gates inside pipelines, as part of the USACH DevSecOps program.</span></p>
+              <ul class="tags"><li>SonarCloud</li><li>Trivy</li><li>OWASP Dependency-Check</li><li>Snyk</li><li>Quality Gates</li></ul>
+            </article>
+
+            <article class="project reveal">
+              <p class="mono project__type"><span data-l="es">integración</span><span data-l="en">integration</span></p>
+              <h3><span data-l="es">ETL y migración AWS → Azure</span><span data-l="en">ETL &amp; migration AWS → Azure</span></h3>
+              <p><span data-l="es">Proceso ETL en Python con archivos JSONL, validaciones y control de errores para migraciones repetibles y trazables.</span><span data-l="en">Python ETL over JSONL files, with validations and error control for repeatable, traceable migrations.</span></p>
+              <ul class="tags"><li>Python</li><li>AWS S3</li><li>Azure</li><li>Bash</li><li>ETL</li></ul>
+            </article>
+
+            <article class="project reveal">
+              <p class="mono project__type"><span data-l="es">automatización + IA</span><span data-l="en">automation + AI</span></p>
+              <h3><span data-l="es">Análisis operacional con IA local</span><span data-l="en">Operational analysis with local AI</span></h3>
+              <p><span data-l="es">Flujos con n8n y modelos locales en Ollama que leen métricas y dejan anotaciones automáticas en Grafana.</span><span data-l="en">n8n workflows and local Ollama models that read metrics and post automatic annotations to Grafana.</span></p>
+              <ul class="tags"><li>n8n</li><li>Ollama</li><li>Docker</li><li>Grafana</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STACK -->
+      <section class="section section--stack" id="stack" aria-labelledby="stack-title">
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track mono">
+            <span>Selenium</span><span>Appium</span><span>Playwright</span><span>Postman</span><span>JMeter</span><span>Python</span><span>Java</span><span>Docker</span><span>AWS</span><span>Azure</span><span>Grafana</span><span>Prometheus</span><span>Loki</span><span>Jenkins</span><span>Terraform</span><span>SonarCloud</span><span>Trivy</span>
+            <span>Selenium</span><span>Appium</span><span>Playwright</span><span>Postman</span><span>JMeter</span><span>Python</span><span>Java</span><span>Docker</span><span>AWS</span><span>Azure</span><span>Grafana</span><span>Prometheus</span><span>Loki</span><span>Jenkins</span><span>Terraform</span><span>SonarCloud</span><span>Trivy</span>
+          </div>
+        </div>
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="mono kicker">04 / stack</p>
+            <h2 id="stack-title"><span data-l="es">Tecnologías clave</span><span data-l="en">Core technologies</span></h2>
+          </header>
+
+          <div class="stack">
+            <div class="stack__group reveal"><h3><span data-l="es">Automatización QA</span><span data-l="en">QA automation</span></h3><ul class="tags"><li>Selenium WebDriver</li><li>Appium</li><li>Playwright</li><li>Postman</li><li>Newman</li><li>BDD / Gherkin</li><li>JMeter</li><li>Zephyr</li><li>ALM</li></ul></div>
+            <div class="stack__group reveal"><h3><span data-l="es">Lenguajes y desarrollo</span><span data-l="en">Languages &amp; development</span></h3><ul class="tags"><li>Python</li><li>Java</li><li>Bash</li><li>JavaScript</li><li>C# / .NET</li><li>FastAPI</li><li>React</li><li>REST APIs</li></ul></div>
+            <div class="stack__group reveal"><h3>CI/CD &amp; DevOps</h3><ul class="tags"><li>Jenkins</li><li>Bamboo</li><li>Git</li><li>Bitbucket</li><li>Docker</li><li>Terraform</li><li>Kubernetes</li><li>CI/CD</li></ul></div>
+            <div class="stack__group reveal"><h3><span data-l="es">Cloud e infraestructura</span><span data-l="en">Cloud &amp; infrastructure</span></h3><ul class="tags"><li>AWS (EC2, S3)</li><li>Azure</li><li>Linux</li><li>Windows Server</li><li>Middleware</li></ul></div>
+            <div class="stack__group reveal"><h3><span data-l="es">Observabilidad</span><span data-l="en">Observability</span></h3><ul class="tags"><li>Grafana</li><li>Prometheus</li><li>Loki</li><li>InfluxDB</li><li>Telegraf</li></ul></div>
+            <div class="stack__group reveal"><h3>DevSecOps</h3><ul class="tags"><li>SAST</li><li>SCA</li><li>SonarCloud</li><li>Trivy</li><li>OWASP Dependency-Check</li><li>Snyk</li><li>Quality Gates</li></ul></div>
+            <div class="stack__group reveal"><h3><span data-l="es">Datos</span><span data-l="en">Data</span></h3><ul class="tags"><li>PostgreSQL</li><li>SQL Server</li><li>Oracle</li><li>MySQL</li><li>ETL</li></ul></div>
+            <div class="stack__group reveal"><h3><span data-l="es">Gestión y método</span><span data-l="en">Process &amp; tools</span></h3><ul class="tags"><li>Scrum</li><li>Kanban</li><li>Jira</li><li>Confluence</li><li>n8n</li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="section" id="formacion" aria-labelledby="edu-title">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="mono kicker">05 / <span data-l="es">formación</span><span data-l="en">education</span></p>
+            <h2 id="edu-title"><span data-l="es">Formación y certificaciones</span><span data-l="en">Education &amp; certifications</span></h2>
+          </header>
+
+          <div class="edu">
+            <article class="edu__card reveal">
+              <p class="mono edu__year">2025 – 2026</p>
+              <h3><span data-l="es">Diplomado en DevSecOps</span><span data-l="en">DevSecOps Diploma</span></h3>
+              <p>USACH</p>
+            </article>
+            <article class="edu__card reveal">
+              <p class="mono edu__year">2019 – 2021</p>
+              <h3><span data-l="es">Analista Programador (titulado)</span><span data-l="en">Programmer Analyst (graduated)</span></h3>
+              <p>INACAP</p>
+            </article>
+            <article class="edu__card reveal">
+              <p class="mono edu__year">AWS Academy</p>
+              <h3>Cloud Foundations · Cloud Architecting</h3>
+              <p><span data-l="es">Cursos completados</span><span data-l="en">Completed courses</span></p>
+            </article>
+            <article class="edu__card reveal">
+              <p class="mono edu__year">Certiprof · Udemy</p>
+              <h3>Scrum · Azure Fundamentals</h3>
+              <p><span data-l="es">Certificación y curso</span><span data-l="en">Certification and course</span></p>
+            </article>
+          </div>
+
+          <div class="roadmap reveal">
+            <p class="mono kicker"><span data-l="es">en preparación 2026</span><span data-l="en">in progress 2026</span></p>
+            <ol class="roadmap__steps">
+              <li class="is-next">AWS Certified Cloud Practitioner <span class="mono">CLF-C02</span></li>
+              <li class="is-next">AWS Solutions Architect – Associate <span class="mono">SAA-C03</span></li>
+              <li>CKA · Kubernetes</li>
+              <li>Terraform Associate</li>
+            </ol>
+          </div>
+
+          <p class="langs reveal">
+            <span data-l="es"><b>Idiomas:</b> español nativo · inglés B2 (Upper Intermediate, nivel profesional)</span>
+            <span data-l="en"><b>Languages:</b> Spanish (native) · English B2 (Upper Intermediate, professional working proficiency)</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact" id="contacto" aria-labelledby="contact-title">
+        <div class="wrap contact__inner reveal">
+          <p class="mono kicker">06 / <span data-l="es">contacto</span><span data-l="en">contact</span></p>
+          <h2 id="contact-title"><span data-l="es">¿Tienes un rol de QA, SDET o Cloud?<br /><span class="gold">Conversemos.</span></span><span data-l="en">Hiring for QA, SDET or Cloud?<br /><span class="gold">Let’s talk.</span></span></h2>
+          <p><span data-l="es">Disponible · remoto Chile / LATAM.</span><span data-l="en">Available · remote Chile / LATAM.</span></p>
+          <div class="cbtns">
+              <a class="cbtn" href="https://wa.me/56931367372?text=Hola%20Jonathan%2C%20vi%20tu%20portafolio%20y%20quiero%20conversar." target="_blank" rel="noopener noreferrer" data-wa>
+                <span class="cbtn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.8 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.8 1.8c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.7-.6c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.6v.5c0 .4-.3.9-.8 1.1-1 .5-2.5.3-4.3-1A10 10 0 0 1 9 11.6c-.8-1.4-.6-2.6-.2-3.3Z"/></svg></span>
+                <span class="cbtn__text"><span class="cbtn__label">WhatsApp</span><span class="cbtn__value">+56 9 3136 7372</span></span>
+                <span class="cbtn__arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="cbtn" href="mailto:contacto@jonathanvaldes.com">
+                <span class="cbtn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+                <span class="cbtn__text"><span class="cbtn__label"><span data-l="es">Correo</span><span data-l="en">Email</span></span><span class="cbtn__value">contacto@jonathanvaldes.com</span></span>
+                <span class="cbtn__arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          <ul class="hero__social contact__social">
+            <li><a href="https://www.linkedin.com/in/jonathanvaldesosorio" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/fraactal" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://www.credly.com/users/jonathan-valdes-chile" target="_blank" rel="noopener noreferrer">Credly ↗</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>© 2026 Jonathan Valdés · Villarrica, Chile</p>
+        <p><span data-l="es">¿Buscas desarrollo a medida?</span><span data-l="en">Need custom development?</span> <a href="https://jonathanvaldes.com">jonathanvaldes.com ↗</a></p>
+      </div>
+    </footer>
+
+    <script src="/cv/script.js" defer></script>
   </body>
 </html>

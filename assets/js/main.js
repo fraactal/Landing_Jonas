@@ -7,7 +7,15 @@ if (header && toggle && nav) {
   const setOpen = (isOpen) => {
     header.classList.toggle("is-open", isOpen);
     toggle.setAttribute("aria-expanded", String(isOpen));
+    const navLabel = toggle.querySelector("[data-nav-label]");
+    if (navLabel) navLabel.textContent = isOpen ? "Cerrar" : "Menú";
   };
+
+  document.addEventListener("click", (event) => {
+    if (toggle.getAttribute("aria-expanded") === "true" && event.target instanceof Node && !header.contains(event.target)) {
+      setOpen(false);
+    }
+  });
 
   toggle.addEventListener("click", () => {
     setOpen(toggle.getAttribute("aria-expanded") !== "true");
@@ -100,7 +108,11 @@ if (dynamicProblem) {
 const problemOptions = document.querySelectorAll("[data-problem-option]");
 const problemDetailTitle = document.querySelector("[data-problem-detail-title]");
 const problemDetailCopy = document.querySelector("[data-problem-detail-copy]");
+const problemDetailSolution = document.querySelector("[data-problem-detail-solution]");
 const problemDetailCta = document.querySelector("[data-problem-detail-cta]");
+const problemDetailInitial = document.querySelector("[data-problem-detail-initial]");
+const problemDetailSelected = document.querySelector("[data-problem-detail-selected]");
+const problemDetailIcon = document.querySelector("[data-problem-detail-icon]");
 const problemDetail = document.querySelector(".problem-detail");
 const whatsappBaseUrl = "https://wa.me/56931367372?text=";
 const fallbackWhatsappMessage = "Hola Jonathan, vi tu sitio y quiero conversar sobre un problema tecnológico en mi empresa.";
@@ -109,10 +121,13 @@ const requestTimeoutMs = 12000;
 const getRuntimeEndpoint = (globalName, metaName) => window[globalName] || document.querySelector(`meta[name="${metaName}"]`)?.content.trim() || "";
 const contactForm = document.querySelector("[data-contact-form]");
 const contactProblemType = document.querySelector("[data-contact-field=\"problemType\"]");
-const bookingProblemType = document.querySelector("[data-booking-field=\"problemType\"]");
 const contactSourceContext = document.querySelector("[data-contact-source-context]");
+const mobileQuery = window.matchMedia("(max-width: 47.99rem)");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (problemOptions.length && problemDetailTitle && problemDetailCopy && problemDetailCta && problemDetail) {
+if (problemOptions.length && problemDetailTitle && problemDetailCopy && problemDetailSolution && problemDetailCta && problemDetail && problemDetailInitial && problemDetailSelected && problemDetailIcon) {
+  let selectedProblemKey = "";
+
   const problemOptionToFormValue = {
     automation: "Automatizar un proceso",
     app: "Crear una aplicación",
@@ -128,51 +143,69 @@ if (problemOptions.length && problemDetailTitle && problemDetailCopy && problemD
     automation: {
       title: "Automatizar un proceso",
       description: "Podemos ayudarte a identificar tareas repetitivas, diseñar el flujo y evaluar qué partes pueden automatizarse sin complicar innecesariamente la operación.",
-      whatsappMessage: "Hola Jonathan, quiero conversar sobre automatizar un proceso en mi empresa.",
+      solution: "Propuesta: revisar el proceso y definir un primer flujo acotado para automatizar.",
     },
     app: {
       title: "Crear una aplicación",
       description: "Podemos ayudarte a definir, diseñar y construir una aplicación, sistema interno, API o MVP que resuelva una necesidad concreta sin sobredimensionar el proyecto.",
-      whatsappMessage: "Hola Jonathan, quiero conversar sobre crear una aplicación en mi empresa.",
+      solution: "Propuesta: definir un alcance inicial claro para una aplicación, sistema interno, API o MVP.",
     },
     integration: {
       title: "Conectar sistemas",
       description: "Podemos ayudarte a integrar plataformas, APIs, bases de datos o servicios que hoy funcionan separados para que la información fluya con menos trabajo manual.",
-      whatsappMessage: "Hola Jonathan, quiero conversar sobre conectar sistemas en mi empresa.",
+      solution: "Propuesta: revisar los sistemas involucrados y diseñar una integración proporcional al caso.",
     },
     data: {
-      title: "Trabajar con mis datos",
+      title: "Trabajar con datos",
       description: "Podemos ayudarte a consolidar, transformar y visualizar datos mediante reportes, dashboards o flujos que apoyen mejores decisiones del negocio.",
-      whatsappMessage: "Hola Jonathan, quiero conversar sobre trabajar con mis datos en mi empresa.",
+      solution: "Propuesta: ordenar las fuentes prioritarias y definir un primer reporte, dashboard o flujo de datos.",
     },
     infrastructure: {
       title: "Mejorar infraestructura",
       description: "Podemos ayudarte a ordenar despliegues, cloud, Docker, CI/CD y automatización para que tu infraestructura sea más confiable y fácil de operar.",
-      whatsappMessage: "Hola Jonathan, quiero conversar sobre mejorar infraestructura en mi empresa.",
+      solution: "Propuesta: identificar el punto operativo más crítico y plantear una mejora gradual de infraestructura.",
     },
     quality: {
       title: "Mejorar calidad",
       description: "Podemos ayudarte a reducir errores con pruebas funcionales, automatización, regresión y controles que den más confianza antes de publicar cambios.",
-      whatsappMessage: "Hola Jonathan, quiero conversar sobre mejorar calidad en mi empresa.",
+      solution: "Propuesta: acordar un conjunto inicial de pruebas y controles antes de publicar cambios.",
     },
     monitoring: {
       title: "Mejorar monitoreo / visibilidad",
       description: "Podemos ayudarte a implementar métricas, logs, alertas y dashboards para entender qué está ocurriendo en tus sistemas y operación.",
-      whatsappMessage: "Hola Jonathan, quiero conversar sobre mejorar monitoreo o visibilidad en mi empresa.",
+      solution: "Propuesta: priorizar las señales que necesitas ver y diseñar un primer tablero, alerta o métrica.",
     },
     unsure: {
       title: "No estoy seguro",
       description: "No necesitas saber la solución técnica. Podemos empezar entendiendo qué ocurre, qué necesitas lograr y qué alternativas tienen sentido para tu caso.",
-      whatsappMessage: "Hola Jonathan, tengo un problema tecnológico en mi empresa pero todavía no tengo claro qué tipo de solución necesito.",
+      solution: "Propuesta: comenzar con una conversación breve para ordenar el problema y evaluar alternativas.",
     },
+  };
+
+  const problemIcons = {
+    automation: '<svg viewBox="0 0 24 24" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path></svg>',
+    app: '<svg viewBox="0 0 24 24" focusable="false"><path d="m8 7-5 5 5 5"></path><path d="m16 7 5 5-5 5"></path><path d="m14 4-4 16"></path></svg>',
+    integration: '<svg viewBox="0 0 24 24" focusable="false"><path d="m10.5 13.5 3-3"></path><path d="m7.8 16.2-1.5 1.5a3.5 3.5 0 0 1-5-5l3.2-3.2a3.5 3.5 0 0 1 5 0"></path><path d="m16.2 7.8 1.5-1.5a3.5 3.5 0 1 1 5 5l-3.2 3.2a3.5 3.5 0 0 1-5 0"></path></svg>',
+    data: '<svg viewBox="0 0 24 24" focusable="false"><path d="M5 19V11"></path><path d="M11 19V5"></path><path d="M17 19v-8"></path><path d="M3 19h18"></path></svg>',
+    infrastructure: '<svg viewBox="0 0 24 24" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.16 8.2 4.9 4.9 0 0 0 7 18Z"></path></svg>',
+    quality: '<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"></circle><path d="m8.2 12.1 2.5 2.6 5.2-5.5"></path></svg>',
+    monitoring: '<svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l2.2-5 4 10 2.2-5H21"></path></svg>',
+    unsure: '<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.8 9.4a2.4 2.4 0 1 1 4.1 1.7c-.9.8-1.9 1.3-1.9 2.9"></path><path d="M12 17.5h.01"></path></svg>',
   };
 
   const setSelectedProblem = (selectedButton) => {
     const content = problemContent[selectedButton.dataset.problemOption] || {
       title: selectedButton.textContent.trim() || "Cuéntame tu caso",
       description: "Podemos empezar entendiendo qué ocurre y qué alternativa tiene sentido para tu caso.",
-      whatsappMessage: fallbackWhatsappMessage,
+      solution: "Propuesta: revisar el caso y definir un siguiente paso proporcional.",
     };
+
+    if (mobileQuery.matches && selectedButton.classList.contains("is-selected")) {
+      collapseProblemMobile();
+      return;
+    }
+
+    selectedProblemKey = selectedButton.dataset.problemOption || "";
 
     problemOptions.forEach((button) => {
       const isSelected = button === selectedButton;
@@ -180,21 +213,21 @@ if (problemOptions.length && problemDetailTitle && problemDetailCopy && problemD
       button.setAttribute("aria-pressed", String(isSelected));
     });
 
+    if (mobileQuery.matches) {
+      selectedButton.after(problemDetail);
+      problemDetail.classList.remove("is-mobile-collapsed");
+      problemOptions.forEach((button) => button.setAttribute("aria-expanded", String(button === selectedButton)));
+      selectedButton.scrollIntoView({ block: "start", behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+    }
+
     problemDetail.classList.add("is-changing");
     window.setTimeout(() => {
       problemDetailTitle.textContent = content.title;
       problemDetailCopy.textContent = content.description;
-      problemDetailCta.href = buildWhatsappUrl(content.whatsappMessage);
-      if (contactProblemType && problemOptionToFormValue[selectedButton.dataset.problemOption]) {
-        contactProblemType.value = problemOptionToFormValue[selectedButton.dataset.problemOption];
-      }
-      if (bookingProblemType && problemOptionToFormValue[selectedButton.dataset.problemOption]) {
-        bookingProblemType.value = problemOptionToFormValue[selectedButton.dataset.problemOption];
-      }
-      if (contactSourceContext && problemOptionToFormValue[selectedButton.dataset.problemOption]) {
-        contactSourceContext.value = "problem-selector";
-      }
-      problemDetailCta.hidden = false;
+      problemDetailSolution.textContent = content.solution;
+      problemDetailIcon.innerHTML = problemIcons[selectedProblemKey] || "";
+      problemDetailInitial.hidden = true;
+      problemDetailSelected.hidden = false;
       problemDetail.classList.remove("is-changing");
     }, 120);
   };
@@ -204,7 +237,236 @@ if (problemOptions.length && problemDetailTitle && problemDetailCopy && problemD
       setSelectedProblem(button);
     });
   });
+
+  const problemGrid = document.querySelector(".problem-selector__grid");
+
+  const collapseProblemMobile = () => {
+    problemOptions.forEach((button) => {
+      button.classList.remove("is-selected");
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-expanded", "false");
+    });
+    selectedProblemKey = "";
+    problemDetail.classList.add("is-mobile-collapsed");
+  };
+
+  const syncProblemLayout = () => {
+    const selectedButton = Array.from(problemOptions).find((button) => button.classList.contains("is-selected"));
+
+    if (mobileQuery.matches) {
+      problemOptions.forEach((button) => button.setAttribute("aria-expanded", String(button === selectedButton)));
+      if (selectedButton) {
+        selectedButton.after(problemDetail);
+        problemDetail.classList.remove("is-mobile-collapsed");
+      } else {
+        problemDetail.classList.add("is-mobile-collapsed");
+      }
+      return;
+    }
+
+    problemOptions.forEach((button) => button.removeAttribute("aria-expanded"));
+    if (problemGrid) problemGrid.after(problemDetail);
+    problemDetail.classList.remove("is-mobile-collapsed");
+  };
+
+  syncProblemLayout();
+  mobileQuery.addEventListener("change", syncProblemLayout);
+
+  problemDetailCta.addEventListener("click", () => {
+    const formValue = problemOptionToFormValue[selectedProblemKey];
+
+    if (contactProblemType && !contactProblemType.value && formValue) {
+      contactProblemType.value = formValue;
+
+      if (contactSourceContext?.value === "form") {
+        contactSourceContext.value = "problem-selector";
+      }
+    }
+  });
 }
+
+const serviceOptions = document.querySelectorAll("[data-service-option]");
+const servicePanel = document.querySelector("[data-service-panel]");
+const servicePanelIcon = document.querySelector("[data-service-panel-icon]");
+const servicePanelTitle = document.querySelector("[data-service-panel-title]");
+const servicePanelDescription = document.querySelector("[data-service-panel-description]");
+const servicePanelBenefit = document.querySelector("[data-service-panel-benefit]");
+
+if (serviceOptions.length && servicePanel && servicePanelIcon && servicePanelTitle && servicePanelDescription && servicePanelBenefit) {
+  const serviceIcons = {
+    applications: '<svg viewBox="0 0 24 24" focusable="false"><path d="m8 7-5 5 5 5"></path><path d="m16 7 5 5-5 5"></path><path d="m14 4-4 16"></path></svg>',
+    automation: '<svg viewBox="0 0 24 24" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path></svg>',
+    integrations: '<svg viewBox="0 0 24 24" focusable="false"><path d="m10.5 13.5 3-3"></path><path d="m7.8 16.2-1.5 1.5a3.5 3.5 0 0 1-5-5l3.2-3.2a3.5 3.5 0 0 1 5 0"></path><path d="m16.2 7.8 1.5-1.5a3.5 3.5 0 1 1 5 5l-3.2 3.2a3.5 3.5 0 0 1-5 0"></path></svg>',
+    infrastructure: '<svg viewBox="0 0 24 24" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.16 8.2 4.9 4.9 0 0 0 7 18Z"></path><path d="M12 11v5"></path><path d="m10 13 2-2 2 2"></path></svg>',
+    quality: '<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"></circle><path d="m8.2 12.1 2.5 2.6 5.2-5.5"></path></svg>',
+    data: '<svg viewBox="0 0 24 24" focusable="false"><path d="M5 19V11"></path><path d="M11 19V5"></path><path d="M17 19v-8"></path><path d="M3 19h18"></path></svg>',
+    monitoring: '<svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l2.2-5 4 10 2.2-5H21"></path></svg>',
+  };
+
+  const serviceList = document.querySelector(".service-explorer__list");
+  let serviceMobileOpen = null;
+
+  const applyServiceMode = () => {
+    const isMobile = mobileQuery.matches;
+
+    if (isMobile) {
+      serviceList.removeAttribute("role");
+      serviceList.removeAttribute("aria-orientation");
+      servicePanel.setAttribute("role", "region");
+      servicePanel.removeAttribute("tabindex");
+      serviceOptions.forEach((option) => {
+        option.removeAttribute("role");
+        option.removeAttribute("aria-selected");
+        option.removeAttribute("tabindex");
+        option.setAttribute("aria-controls", "service-panel");
+        option.setAttribute("aria-expanded", String(option === serviceMobileOpen));
+        option.classList.toggle("is-active", option === serviceMobileOpen);
+      });
+      if (serviceMobileOpen) {
+        serviceMobileOpen.after(servicePanel);
+        servicePanel.classList.remove("is-mobile-collapsed");
+      } else {
+        servicePanel.classList.add("is-mobile-collapsed");
+      }
+      return;
+    }
+
+    serviceList.setAttribute("role", "tablist");
+    serviceList.setAttribute("aria-orientation", "vertical");
+    servicePanel.setAttribute("role", "tabpanel");
+    servicePanel.setAttribute("tabindex", "0");
+    servicePanel.classList.remove("is-mobile-collapsed");
+    serviceList.after(servicePanel);
+    const current = serviceMobileOpen || serviceOptions[0];
+    serviceOptions.forEach((option) => {
+      option.setAttribute("role", "tab");
+      option.removeAttribute("aria-expanded");
+      const isSelected = option === current;
+      option.classList.toggle("is-active", isSelected);
+      option.setAttribute("aria-selected", String(isSelected));
+      option.tabIndex = isSelected ? 0 : -1;
+    });
+    servicePanel.setAttribute("aria-labelledby", current.id);
+  };
+
+  const fillServicePanel = (selectedOption) => {
+    servicePanelTitle.textContent = selectedOption.querySelector(".service-explorer__title")?.textContent.trim() || "Solución";
+    servicePanelDescription.textContent = selectedOption.dataset.serviceDescription || "";
+    servicePanelBenefit.textContent = selectedOption.dataset.serviceBenefit || "";
+    servicePanelIcon.innerHTML = serviceIcons[selectedOption.dataset.serviceOption] || "";
+  };
+
+  const toggleServiceMobile = (option) => {
+    if (serviceMobileOpen === option) {
+      serviceMobileOpen = null;
+    } else {
+      serviceMobileOpen = option;
+      fillServicePanel(option);
+      servicePanel.setAttribute("aria-labelledby", option.id);
+    }
+    applyServiceMode();
+    if (serviceMobileOpen) {
+      option.scrollIntoView({ block: "start", behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+    }
+  };
+
+  const setSelectedService = (selectedOption, shouldFocus = false) => {
+    serviceMobileOpen = selectedOption;
+    serviceOptions.forEach((option) => {
+      const isSelected = option === selectedOption;
+      option.classList.toggle("is-active", isSelected);
+      option.setAttribute("aria-selected", String(isSelected));
+      option.tabIndex = isSelected ? 0 : -1;
+    });
+
+    servicePanel.setAttribute("aria-labelledby", selectedOption.id);
+    servicePanelTitle.textContent = selectedOption.querySelector(".service-explorer__title")?.textContent.trim() || "Solución";
+    servicePanelDescription.textContent = selectedOption.dataset.serviceDescription || "";
+    servicePanelBenefit.textContent = selectedOption.dataset.serviceBenefit || "";
+    servicePanelIcon.innerHTML = serviceIcons[selectedOption.dataset.serviceOption] || "";
+
+    if (shouldFocus) {
+      selectedOption.focus();
+    }
+  };
+
+  applyServiceMode();
+  mobileQuery.addEventListener("change", applyServiceMode);
+
+  serviceOptions.forEach((option, index) => {
+    option.addEventListener("click", () => {
+      if (mobileQuery.matches) {
+        toggleServiceMobile(option);
+        return;
+      }
+      setSelectedService(option);
+    });
+    option.addEventListener("keydown", (event) => {
+      const navigationKeys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"];
+      if (mobileQuery.matches || !navigationKeys.includes(event.key)) return;
+
+      event.preventDefault();
+      const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? serviceOptions.length - 1 : (index + (event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1) + serviceOptions.length) % serviceOptions.length;
+      setSelectedService(serviceOptions[nextIndex], true);
+    });
+  });
+}
+const heroFlow = document.querySelector(".hero-flow");
+
+if (heroFlow && !prefersReducedMotion.matches) {
+  heroFlow.classList.add("hero-flow--anim");
+  const playHeroFlow = () => heroFlow.classList.add("is-playing");
+
+  if ("IntersectionObserver" in window) {
+    const flowObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        playHeroFlow();
+        flowObserver.disconnect();
+      }
+    }, { threshold: 0.4 });
+    flowObserver.observe(heroFlow);
+  } else {
+    playHeroFlow();
+  }
+}
+
+const catalogCarousel = document.querySelector("[data-carousel]");
+
+if (catalogCarousel) {
+  const track = catalogCarousel.querySelector("[data-carousel-track]");
+  const dots = catalogCarousel.querySelector("[data-carousel-dots]");
+  const prevButton = catalogCarousel.querySelector("[data-carousel-prev]");
+  const nextButton = catalogCarousel.querySelector("[data-carousel-next]");
+  const cards = Array.from(track.children);
+
+  cards.forEach(() => dots.appendChild(document.createElement("i")));
+
+  const cardStep = () => {
+    const first = cards[0];
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return first ? first.getBoundingClientRect().width + gap : track.clientWidth;
+  };
+
+  const updateCarousel = () => {
+    const maxScroll = track.scrollWidth - track.clientWidth - 2;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, track.scrollLeft / maxScroll)) : 0;
+    const index = Math.round(progress * (cards.length - 1));
+    Array.from(dots.children).forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+    prevButton.disabled = track.scrollLeft <= 2;
+    nextButton.disabled = track.scrollLeft >= maxScroll;
+  };
+
+  const scrollByCards = (direction) => {
+    track.scrollBy({ left: direction * cardStep() * 2, behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+  };
+
+  prevButton.addEventListener("click", () => scrollByCards(-1));
+  nextButton.addEventListener("click", () => scrollByCards(1));
+  track.addEventListener("scroll", () => window.requestAnimationFrame(updateCarousel), { passive: true });
+  window.addEventListener("resize", updateCarousel);
+  updateCarousel();
+}
+
 const processScrolly = document.querySelector("[data-process-scrolly]");
 
 if (processScrolly && "IntersectionObserver" in window) {
@@ -228,8 +490,14 @@ if (processScrolly && "IntersectionObserver" in window) {
     });
 
     processIndicators.forEach((indicator) => {
-      indicator.classList.toggle("is-active", indicator.dataset.processIndicator === stepNumber);
+      const position = Number(indicator.dataset.processIndicator);
+      indicator.classList.toggle("is-active", position === Number(stepNumber));
+      indicator.classList.toggle("is-done", position < Number(stepNumber));
     });
+    processSteps.forEach((step) => {
+      step.classList.toggle("is-reached", Number(step.dataset.processStep) <= Number(stepNumber));
+    });
+    processScrolly.style.setProperty("--process-progress", String((Number(stepNumber) - 1) / Math.max(1, processSteps.length - 1)));
 
     if (activeNumber && stepNumber) {
       activeNumber.textContent = stepNumber.padStart(2, "0");
@@ -254,9 +522,59 @@ if (processScrolly && "IntersectionObserver" in window) {
     threshold: [0.2, 0.45, 0.7],
   });
 
+  const stepperBars = Array.from(processScrolly.querySelectorAll(".process__stepper-bar i"));
+  const stepperCount = processScrolly.querySelector("[data-process-count]");
+  const prevStep = processScrolly.querySelector("[data-process-prev]");
+  const nextStep = processScrolly.querySelector("[data-process-next]");
+  const stepsList = processScrolly.querySelector(".process__steps");
+  let mobileStepIndex = 0;
+
+  const showMobileStep = (index, userAction = false) => {
+    mobileStepIndex = Math.max(0, Math.min(processSteps.length - 1, index));
+    processSteps.forEach((step, i) => {
+      step.classList.toggle("is-mobile-hidden", i !== mobileStepIndex);
+      if (i !== mobileStepIndex) step.setAttribute("aria-hidden", "true"); else step.removeAttribute("aria-hidden");
+    });
+    stepperBars.forEach((bar, i) => bar.classList.toggle("is-on", i <= mobileStepIndex));
+    if (stepperCount) stepperCount.textContent = "Paso " + (mobileStepIndex + 1) + " de " + processSteps.length;
+    if (prevStep) prevStep.disabled = mobileStepIndex === 0;
+    if (nextStep) nextStep.disabled = mobileStepIndex === processSteps.length - 1;
+    setActiveProcessStep(processSteps[mobileStepIndex]);
+    if (userAction) {
+      const top = processScrolly.querySelector(".process__stepper").getBoundingClientRect().top;
+      if (top < 72) window.scrollBy({ top: top - 88, behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+    }
+  };
+
+  const applyProcessMode = () => {
+    if (mobileQuery.matches) {
+      processScrolly.classList.add("process--stepper");
+      showMobileStep(mobileStepIndex);
+    } else {
+      processScrolly.classList.remove("process--stepper");
+      processSteps.forEach((step) => { step.classList.remove("is-mobile-hidden"); step.removeAttribute("aria-hidden"); });
+    }
+  };
+
+  if (prevStep && nextStep && stepsList) {
+    prevStep.addEventListener("click", () => showMobileStep(mobileStepIndex - 1, true));
+    nextStep.addEventListener("click", () => showMobileStep(mobileStepIndex + 1, true));
+    let touchStartX = 0;
+    stepsList.addEventListener("touchstart", (event) => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+    stepsList.addEventListener("touchend", (event) => {
+      if (!processScrolly.classList.contains("process--stepper")) return;
+      const delta = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(delta) > 50) showMobileStep(mobileStepIndex + (delta < 0 ? 1 : -1), true);
+    }, { passive: true });
+    mobileQuery.addEventListener("change", applyProcessMode);
+  }
+
+  processScrolly.classList.add("process--reveal");
   processSteps.forEach((step) => {
     processObserver.observe(step);
   });
+  if (processSteps[0]) setActiveProcessStep(processSteps[0]);
+  applyProcessMode();
 }
 const faqTriggers = document.querySelectorAll("[data-faq-trigger]");
 
@@ -323,6 +641,7 @@ if (contactForm) {
   const messages = {
     name: "Ingresa tu nombre.",
     email: "Ingresa un email válido.",
+    phone: "Ingresa un teléfono válido, por ejemplo +56 9 1234 5678.",
     problemType: "Selecciona qué necesitas resolver.",
     message: "Cuéntame brevemente tu problema.",
     privacyAccepted: "Debes aceptar la Política de Privacidad para continuar.",
@@ -388,6 +707,12 @@ if (contactForm) {
       markInvalid("email");
     }
 
+    const phoneValue = fields.phone?.value || "";
+    const phoneDigits = phoneValue.replace(/\D/g, "");
+    if (!/^\+?[\d\s().-]+$/.test(phoneValue) || phoneDigits.length < 8 || phoneDigits.length > 15) {
+      markInvalid("phone");
+    }
+
     if (!problemType || !allowedProblemTypes.has(problemType)) {
       markInvalid("problemType");
     }
@@ -426,6 +751,50 @@ if (contactForm) {
     }
   };
 
+  const turnstileSiteKey = getRuntimeEndpoint("JV_TURNSTILE_SITE_KEY", "turnstile-site-key");
+  const turnstileBox = contactForm.querySelector("[data-turnstile]");
+  let turnstileWidgetId = null;
+  let turnstileToken = "";
+
+  const renderTurnstile = () => {
+    if (!window.turnstile || !turnstileBox || turnstileWidgetId !== null) {
+      return;
+    }
+
+    turnstileWidgetId = window.turnstile.render(turnstileBox, {
+      sitekey: turnstileSiteKey,
+      theme: "light",
+      size: turnstileBox.clientWidth < 300 ? "compact" : "flexible",
+      language: "es",
+      callback: (token) => { turnstileToken = token; },
+      "expired-callback": () => { turnstileToken = ""; },
+      "error-callback": () => { turnstileToken = ""; },
+    });
+  };
+
+  const loadTurnstile = () => {
+    if (!leadEndpoint || !turnstileSiteKey || !turnstileBox || document.querySelector("script[data-turnstile-api]")) {
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.dataset.turnstileApi = "";
+    script.addEventListener("load", renderTurnstile);
+    document.head.append(script);
+  };
+
+  contactForm.addEventListener("focusin", loadTurnstile, { once: true });
+
+  const resetTurnstile = () => {
+    turnstileToken = "";
+    if (window.turnstile && turnstileWidgetId !== null) {
+      window.turnstile.reset(turnstileWidgetId);
+    }
+  };
+
   const postLead = async (payload) => {
     if (!leadEndpoint) {
       throw new Error("missing_lead_endpoint");
@@ -449,7 +818,7 @@ if (contactForm) {
 
     const data = await response.json().catch(() => ({}));
 
-    if (response.status !== 201 || data.ok !== true) {
+    if (!response.ok || data.ok !== true) {
       const error = new Error(data.error || "lead_request_failed");
       error.status = response.status;
       error.payload = data;
@@ -471,7 +840,28 @@ if (contactForm) {
     }
 
     if (!leadEndpoint) {
-      setContactStatus("El formulario quedará disponible cuando se configure el endpoint de contacto.", { includeWhatsapp: true });
+      const name = fields.name.value.trim();
+      const company = fields.company?.value.trim() || "";
+      const phone = fields.phone?.value.trim() || "";
+      const whatsappMessage = [
+        `Hola Jonathan, soy ${name}${company ? ` de ${company}` : ""}.`,
+        `Necesito: ${fields.problemType.value}.`,
+        fields.message.value.trim().slice(0, 900),
+        `Contacto: ${fields.email.value.trim()}${phone ? ` / ${phone}` : ""}`,
+      ].join("\n");
+      window.open(buildWhatsappUrl(whatsappMessage), "_blank", "noopener,noreferrer");
+      document.dispatchEvent(new CustomEvent("jv:lead", { detail: { via: "whatsapp" } }));
+      setContactStatus("Abrimos WhatsApp con tu mensaje para que puedas enviarlo. Si no se abrió, abre", { includeWhatsapp: true });
+      return;
+    }
+
+    if (turnstileSiteKey && !turnstileToken) {
+      if (turnstileWidgetId === null) {
+        loadTurnstile();
+        setContactStatus("No pudimos cargar la verificación de seguridad. Intenta de nuevo en unos segundos o escríbeme por", { includeWhatsapp: true });
+      } else {
+        setContactStatus("Completa la verificación de seguridad para enviar tu mensaje.");
+      }
       return;
     }
 
@@ -487,15 +877,18 @@ if (contactForm) {
       email: fields.email.value.trim(),
       phone: fields.phone?.value.trim() || "",
       problemType: fields.problemType.value,
+      reason: fields.problemType.value,
       message: fields.message.value.trim(),
       privacyAccepted: fields.privacyAccepted.checked,
       source: "website",
       sourceContext: contactSourceContext?.value || "form",
       website: fields.website?.value.trim() || "",
+      turnstileToken,
     };
 
     try {
       await postLead(payload);
+      document.dispatchEvent(new CustomEvent("jv:lead", { detail: { via: "form" } }));
       contactForm.reset();
       if (contactSourceContext) {
         contactSourceContext.value = "form";
@@ -503,8 +896,9 @@ if (contactForm) {
       Object.keys(messages).forEach((fieldName) => setFieldError(fieldName));
       setContactStatus("Gracias. Recibimos tu mensaje y revisaremos el caso para definir el siguiente paso.");
     } catch (error) {
-      setContactStatus("No pudimos enviar tu mensaje. Intenta nuevamente o contáctame por WhatsApp.", { includeWhatsapp: true });
+      setContactStatus("No pudimos enviar tu mensaje. Intenta nuevamente o contáctame por", { includeWhatsapp: true });
     } finally {
+      resetTurnstile();
       if (contactSubmit) {
         contactSubmit.textContent = "Enviar mi caso";
         contactSubmit.disabled = false;
@@ -539,6 +933,9 @@ const bookingOpenLinks = document.querySelectorAll("[data-booking-open]");
 
 if (bookingPanel && bookingForm) {
   const bookingEndpoint = getRuntimeEndpoint("JV_BOOKING_ENDPOINT", "booking-endpoint");
+  if (bookingEndpoint) {
+    bookingPanel.hidden = false;
+  }
   const bookingFields = {
     name: bookingForm.querySelector('[data-booking-field="name"]'),
     company: bookingForm.querySelector('[data-booking-field="company"]'),
