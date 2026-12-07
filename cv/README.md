@@ -1,13 +1,14 @@
-# Página de candidatura en `/cv/`
+# Portafolio en `/cv/`
 
-Página profesional para postulaciones: se entra solo con el enlace `jonathanvaldes.com/cv` y no se indexa en buscadores (`noindex`).
+Página profesional para postulaciones: se entra solo con el enlace `jonathanvaldes.com/cv` y no se indexa en buscadores (`noindex`). Versión actual: spec 085 (portafolio de una sola página con animación de scroll).
 
 ## Contenido
 
-- Sitio estático (HTML, CSS y JavaScript sin dependencias) con menú lateral por secciones: Perfil, Experiencia, Tecnologías, Proyectos, Formación y Contacto.
-- Contacto directo por WhatsApp y correo (`contacto@jonathanvaldes.com`), el mismo número y correo del landing. No hay formulario ni backend.
-- LinkedIn, GitHub y Credly están en el menú lateral.
-- No se publica ningún PDF.
+- Sitio estático (HTML, CSS y JavaScript sin dependencias): Inicio, Métricas, Perfil, Experiencia, Proyectos, Stack, Formación y Contacto.
+- Fondo animado del inicio dibujado en `<canvas>` (sin video). Respeta `prefers-reduced-motion`.
+- Español por defecto con botón ES/EN. Enlace directo en inglés: `jonathanvaldes.com/cv/?lang=en`.
+- Contacto directo por WhatsApp y correo (`contacto@jonathanvaldes.com`), el mismo número y correo del landing. No hay formulario ni backend, y no se publica ningún PDF.
+- LinkedIn, GitHub y Credly en el inicio y en el contacto.
 
 ## Publicación
 
